@@ -1,0 +1,34 @@
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
+import { Observable, debounceTime, distinctUntilChanged, startWith, switchMap, catchError, of } from 'rxjs';
+import { PackageService } from '../../services/package.service';
+import { Paquete } from '../../models/paquete.model';
+
+@Component({
+  selector: 'app-home',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, IonicModule],
+  templateUrl: './home.page.html',
+  styleUrls: ['./home.page.scss'],
+})
+export class HomePage implements OnInit {
+  private packageService = inject(PackageService);
+
+  busquedaControl = new FormControl('', { nonNullable: true });
+  paquetesFiltrados$!: Observable<Paquete[]>;
+
+  ngOnInit(): void {
+    this.paquetesFiltrados$ = this.busquedaControl.valueChanges.pipe(
+      startWith(''),
+      debounceTime(300),
+      distinctUntilChanged(),
+      switchMap((termino: string) =>
+        this.packageService.buscarPaquetes(termino.trim()).pipe(
+          catchError(() => of([]))
+        )
+      )
+    );
+  }
+}

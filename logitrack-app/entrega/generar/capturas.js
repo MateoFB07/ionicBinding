@@ -80,7 +80,7 @@ fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, 'inspector.txt'), inspector, 'utf8');
   fs.writeFileSync(
     path.join(OUT, 'capturas_manifiesto.json'),
-    JSON.stringify({ url: URL, viewport: '1280x900 / 412x915', capturas: 8, mensajesConsola: logs.length }, null, 2),
+    JSON.stringify({ url: URL, viewport: '1280x900 / 412x915', capturas: 10, mensajesConsola: logs.length }, null, 2),
     'utf8'
   );
 

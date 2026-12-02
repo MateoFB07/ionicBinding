@@ -15,7 +15,8 @@ export default defineConfig({
   projects: [
     {
       name: 'Mobile Chrome',
-      use: { ...devices['Pixel 7'] },
+      // Usa el Google Chrome instalado en el equipo en lugar de descargar otro navegador.
+      use: { ...devices['Pixel 7'], channel: 'chrome' },
     },
   ],
   webServer: {

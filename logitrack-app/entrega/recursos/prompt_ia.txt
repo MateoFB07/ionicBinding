@@ -1,0 +1,13 @@
+Genera en Angular 22 un metodo de filtrado reactivo para una barra de busqueda de paquetes
+usando RxJS. Quiero que uses debounceTime, distinctUntilChanged y switchMap sobre un
+FormControl, que llame a un metodo del servicio PackageService y que devuelva la lista
+filtrada. Muestrame solo el codigo TypeScript del componente.
+
+--- Instrucciones para usarlo ---
+1. Copia solo las cuatro lineas de arriba (hasta "componente.").
+2. Pegalo tal cual en Gemini o ChatGPT.
+3. Cuando salga la respuesta, haz una captura de pantalla.
+4. Guarda la captura en esta carpeta con un nombre que empiece por 10_ia_,
+   por ejemplo: entrega/recursos/10_ia_gemini.png
+5. Al regenerar la memoria, esa captura se anade automaticamente en la pagina 19
+   como "Figura 6b", junto al analisis critico de la respuesta.
